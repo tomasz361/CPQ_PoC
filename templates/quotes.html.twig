@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}{% import '_format.html.twig' as f %}
+{% block title %}Saved quotes{% endblock %}
+{% block body %}
+<h1>Saved quotes</h1>
+<div class="card scroll">
+{% if quotes %}
+<table><thead><tr><th>Quote</th><th>Customer</th><th>Project</th><th class="n">Quantity</th><th class="n">Total ex VAT</th><th>Saved</th></tr></thead><tbody>
+{% for q in quotes %}<tr><td><a href="{{ path('quote', {id: q.id}) }}">{{ q.number }}</a></td><td>{{ q.customer }}</td><td>{{ q.project }}</td><td class="n">{{ q.snapshot.configuration.quantity|number_format }}</td><td class="n">{{ f.money(q.snapshot.price.net) }}</td><td>{{ q.created_at|date('j M Y, H:i') }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>No quotes yet. <a href="{{ path('configure') }}">Create the first one</a>.</p>{% endif %}
+</div>
+{% endblock %}

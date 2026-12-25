@@ -1,0 +1,26 @@
+framework:
+  secret: '%env(APP_SECRET)%'
+  http_method_override: false
+  csrf_protection: true
+  session: { cookie_secure: auto, cookie_samesite: lax }
+  php_errors: { log: true }
+
+twig:
+  default_path: '%kernel.project_dir%/templates'
+  strict_variables: true
+
+security:
+  password_hashers: { Symfony\Component\Security\Core\User\InMemoryUser: auto }
+  providers:
+    staff: { memory: { users: { sales: { password: '%env(SALES_PASSWORD_HASH)%', roles: [ROLE_SALES] } } } }
+  firewalls:
+    main:
+      lazy: true
+      form_login: { login_path: login, check_path: login, enable_csrf: true, default_target_path: configure }
+      logout: { path: logout, target: login }
+  access_control:
+    - { path: ^/login$, roles: PUBLIC_ACCESS }
+    - { path: ^/, roles: ROLE_SALES }
+
+when@test:
+  framework: { test: true, session: { storage_factory_id: session.storage.factory.mock_file } }

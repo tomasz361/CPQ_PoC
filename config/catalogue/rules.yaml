@@ -1,0 +1,38 @@
+# Compatibility rules. Edit this file to change them; no application code needs to change.
+#   compare  left/right are group.attribute from products.yaml; op is lte or gte
+#   deny     the listed options can't be used together
+#   field    an extra value that becomes required
+#   min_qty  smallest order quantity
+rules:
+  - id: HEAT-LIMIT
+    compare: { left: flux.power_w, op: lte, right: size.max_power_w }
+    message: "{flux} needs {flux.power_w} W, but the {size} housing can only cool {size.max_power_w} W."
+  - id: DRIVER-MIN-CURRENT
+    compare: { left: flux.current_ma, op: gte, right: control.min_ma }
+    message: "The {control} driver starts at {control.min_ma} mA, but {flux} runs at {flux.current_ma} mA."
+  - id: DRIVER-MAX-CURRENT
+    compare: { left: flux.current_ma, op: lte, right: control.max_ma }
+    message: "The {control} driver stops at {control.max_ma} mA, but {flux} needs {flux.current_ma} mA."
+  - id: NARROW-OPTIC
+    deny: { size: [D150], optic: [B15] }
+    message: "There is no 15° optic for the 150 mm cut-out."
+  - id: SEALED-TILT
+    deny: { ip: [IP65], trim: [TLT] }
+    message: "A tilting trim can't be sealed to IP65."
+  - id: HIGH-CRI-OUTPUT
+    deny: { flux: [F28], cri: [R90] }
+    message: "The 2,800 lm module isn't made in CRI 90."
+  - id: EMERGENCY-SPACE
+    deny: { emergency: [E3H], size: [D75] }
+    message: "The emergency pack doesn't fit through a 75 mm cut-out."
+  - id: EMERGENCY-DIMMING
+    deny: { emergency: [E3H], control: [PC] }
+    message: "The emergency pack doesn't work with mains dimming."
+  - id: RAL-CODE
+    when: { finish: [RAL] }
+    field: { name: ral_code, pattern: '^RAL [1-9]\d{3}$' }
+    message: "Enter the special colour as a RAL number, such as RAL 7016."
+  - id: RAL-QUANTITY
+    when: { finish: [RAL] }
+    min_qty: 25
+    message: "Special RAL colours need an order of at least 25."

@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<form class="login card" method="post">
+  <h1>Downlight quotes</h1>
+  {% if error %}<p class="alert" role="alert">That username and password don't match.</p>{% endif %}
+  <label>Username <input name="_username" value="{{ last }}" autocomplete="username" required autofocus></label>
+  <label>Password <input name="_password" type="password" autocomplete="current-password" required></label>
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+  <button class="primary">Sign in</button>
+</form>
+{% endblock %}

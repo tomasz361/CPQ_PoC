@@ -1,0 +1,8 @@
+{% set s = quote.snapshot %}<!doctype html><html><head><meta charset="utf-8"><title>Bill of materials {{ quote.number }}</title>{{ include('pdf/style.html.twig') }}</head><body>
+<div class="foot">Sample from a demonstration system. Parts are invented.</div>
+<table class="plain"><tr><td><h1>Bill of materials</h1></td><td class="n"><strong>{{ quote.number }}</strong><br>{{ quote.created_at|date('j F Y') }}</td></tr></table>
+<h2>Build {{ s.configuration.quantity|number_format }} × {{ s.family }}</h2><p class="small" style="margin:0 0 2mm">Product code {{ s.product_code }}. Assembly time {{ s.price.labour_minutes }} minutes each.</p>
+<table>{% for pair in s.specification|batch(2) %}<tr>{% for l in pair %}<td class="small" style="width:23%">{{ l.label }}</td><td style="width:27%">{{ l.value }}</td>{% endfor %}</tr>{% endfor %}</table>
+<h2>Parts</h2><table><tr><th>Part number</th><th>Description</th><th class="n">Per fitting</th><th class="n">Total to pick</th></tr>
+{% for l in s.bom %}<tr><td>{{ l.part }}</td><td>{{ l.name }}</td><td class="n">{{ l.per_unit }}</td><td class="n"><strong>{{ l.total|number_format }}</strong></td></tr>{% endfor %}</table>
+</body></html>

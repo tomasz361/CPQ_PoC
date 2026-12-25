@@ -1,0 +1,134 @@
+# SAMPLE DATA. Every product, part number and cost here is invented for this demonstration.
+# In the real system this file is replaced by a Pimcore reader (see src/Cpq/CatalogueSource.php).
+
+family: { code: SDL, name: "Sample LED Downlight" }
+
+# "parts" lists what each choice adds to the bill of materials, per fitting.
+# {size}, {flux} and so on are replaced by the chosen option codes.
+groups:
+  size:
+    label: Cut-out
+    options:
+      D75:  { label: "75 mm",  cutout_mm: 75,  max_power_w: 11, parts: { "HSG-{size}": 1, CLP-STD: 2 } }
+      D95:  { label: "95 mm",  cutout_mm: 95,  max_power_w: 19, parts: { "HSG-{size}": 1, CLP-STD: 2 } }
+      D150: { label: "150 mm", cutout_mm: 150, max_power_w: 28, parts: { "HSG-{size}": 1, CLP-STD: 3 } }
+  flux:
+    label: Light output
+    options:
+      F08: { label: "800 lm",   lumens: 800,  power_w: 7.2,  current_ma: 200, parts: { "LED-{flux}-{cri}-{cct}": 1 } }
+      F12: { label: "1,200 lm", lumens: 1200, power_w: 10.8, current_ma: 300, parts: { "LED-{flux}-{cri}-{cct}": 1 } }
+      F20: { label: "2,000 lm", lumens: 2000, power_w: 18,   current_ma: 500, parts: { "LED-{flux}-{cri}-{cct}": 1 } }
+      F28: { label: "2,800 lm", lumens: 2800, power_w: 25.2, current_ma: 700, parts: { "LED-{flux}-{cri}-{cct}": 1 } }
+  cct:
+    label: Colour temperature
+    options:
+      K27: { label: "2700 K" }
+      K30: { label: "3000 K" }
+      K40: { label: "4000 K" }
+  cri:
+    label: Colour rendering
+    options:
+      R80: { label: "CRI 80" }
+      R90: { label: "CRI 90" }
+  optic:
+    label: Beam angle
+    options:
+      B15: { label: "15°", degrees: 15, parts: { "OPT-{size}-{optic}": 1 } }
+      B24: { label: "24°", degrees: 24, parts: { "OPT-{size}-{optic}": 1 } }
+      B36: { label: "36°", degrees: 36, parts: { "OPT-{size}-{optic}": 1 } }
+      B60: { label: "60°", degrees: 60, parts: { "OPT-{size}-{optic}": 1 } }
+  control:
+    label: Control
+    options:
+      FX: { label: "On/off",         min_ma: 200, max_ma: 500, parts: { DRV-FX: 1, CON-3P: 1 } }
+      PC: { label: "Mains dimming",  min_ma: 200, max_ma: 350, parts: { DRV-PC: 1, CON-3P: 1 } }
+      DA: { label: "DALI-2",         min_ma: 200, max_ma: 700, parts: { DRV-DA: 1, CON-5P: 1 } }
+      CB: { label: "Casambi",        min_ma: 300, max_ma: 700, parts: { DRV-CB: 1, CON-3P: 1 } }
+  ip:
+    label: Ingress protection
+    options:
+      IP20: { label: "IP20" }
+      IP44: { label: "IP44", parts: { GSK-44: 1 } }
+      IP65: { label: "IP65", parts: { GSK-65: 1, GLS-65: 1 } }
+  trim:
+    label: Trim
+    options:
+      FIX: { label: "Fixed", parts: { "RNG-{size}-{trim}": 1 } }
+      TLT: { label: "Tilting", parts: { "RNG-{size}-{trim}": 1 } }
+  finish:
+    label: Finish
+    options:
+      WHT: { label: "White",         swatch: "#f4f4f1", parts: { COAT-WHT: 1 } }
+      BLK: { label: "Black",         swatch: "#1d1e20", parts: { COAT-BLK: 1 } }
+      BRS: { label: "Brushed brass", swatch: "#b89a5a", parts: { COAT-BRS: 1 } }
+      RAL: { label: "Special RAL",   swatch: "",        parts: { COAT-RAL: 1 } }
+  emergency:
+    label: Emergency
+    options:
+      NOE: { label: "None" }
+      E3H: { label: "3 hour", parts: { EMG-3H: 1, EMG-LED: 1 } }
+
+# Added to every fitting.
+common_parts: { SCR-M3: 4, LBL-01: 1, BOX-01: 1 }
+
+parts:
+  HSG-D75: { name: "Die-cast housing and heatsink, 75 mm", cost_pence: 412 }
+  HSG-D95: { name: "Die-cast housing and heatsink, 95 mm", cost_pence: 538 }
+  HSG-D150: { name: "Die-cast housing and heatsink, 150 mm", cost_pence: 896 }
+  LED-F08-R80-K27: { name: "LED module 800 lm, CRI 80, 2700 K", cost_pence: 297 }
+  LED-F08-R80-K30: { name: "LED module 800 lm, CRI 80, 3000 K", cost_pence: 285 }
+  LED-F08-R80-K40: { name: "LED module 800 lm, CRI 80, 4000 K", cost_pence: 285 }
+  LED-F08-R90-K27: { name: "LED module 800 lm, CRI 90, 2700 K", cost_pence: 361 }
+  LED-F08-R90-K30: { name: "LED module 800 lm, CRI 90, 3000 K", cost_pence: 349 }
+  LED-F08-R90-K40: { name: "LED module 800 lm, CRI 90, 4000 K", cost_pence: 349 }
+  LED-F12-R80-K27: { name: "LED module 1,200 lm, CRI 80, 2700 K", cost_pence: 354 }
+  LED-F12-R80-K30: { name: "LED module 1,200 lm, CRI 80, 3000 K", cost_pence: 342 }
+  LED-F12-R80-K40: { name: "LED module 1,200 lm, CRI 80, 4000 K", cost_pence: 342 }
+  LED-F12-R90-K27: { name: "LED module 1,200 lm, CRI 90, 2700 K", cost_pence: 418 }
+  LED-F12-R90-K30: { name: "LED module 1,200 lm, CRI 90, 3000 K", cost_pence: 406 }
+  LED-F12-R90-K40: { name: "LED module 1,200 lm, CRI 90, 4000 K", cost_pence: 406 }
+  LED-F20-R80-K27: { name: "LED module 2,000 lm, CRI 80, 2700 K", cost_pence: 480 }
+  LED-F20-R80-K30: { name: "LED module 2,000 lm, CRI 80, 3000 K", cost_pence: 468 }
+  LED-F20-R80-K40: { name: "LED module 2,000 lm, CRI 80, 4000 K", cost_pence: 468 }
+  LED-F20-R90-K27: { name: "LED module 2,000 lm, CRI 90, 2700 K", cost_pence: 544 }
+  LED-F20-R90-K30: { name: "LED module 2,000 lm, CRI 90, 3000 K", cost_pence: 532 }
+  LED-F20-R90-K40: { name: "LED module 2,000 lm, CRI 90, 4000 K", cost_pence: 532 }
+  LED-F28-R80-K27: { name: "LED module 2,800 lm, CRI 80, 2700 K", cost_pence: 609 }
+  LED-F28-R80-K30: { name: "LED module 2,800 lm, CRI 80, 3000 K", cost_pence: 597 }
+  LED-F28-R80-K40: { name: "LED module 2,800 lm, CRI 80, 4000 K", cost_pence: 597 }
+  OPT-D75-B15: { name: "Optic 15 degree, 75 mm", cost_pence: 141 }
+  OPT-D75-B24: { name: "Optic 24 degree, 75 mm", cost_pence: 116 }
+  OPT-D75-B36: { name: "Optic 36 degree, 75 mm", cost_pence: 108 }
+  OPT-D75-B60: { name: "Optic 60 degree, 75 mm", cost_pence: 96 }
+  OPT-D95-B15: { name: "Optic 15 degree, 95 mm", cost_pence: 163 }
+  OPT-D95-B24: { name: "Optic 24 degree, 95 mm", cost_pence: 138 }
+  OPT-D95-B36: { name: "Optic 36 degree, 95 mm", cost_pence: 130 }
+  OPT-D95-B60: { name: "Optic 60 degree, 95 mm", cost_pence: 118 }
+  OPT-D150-B24: { name: "Optic 24 degree, 150 mm", cost_pence: 207 }
+  OPT-D150-B36: { name: "Optic 36 degree, 150 mm", cost_pence: 199 }
+  OPT-D150-B60: { name: "Optic 60 degree, 150 mm", cost_pence: 187 }
+  DRV-FX: { name: "Driver, fixed output, 200-500 mA", cost_pence: 362 }
+  DRV-DA: { name: "Driver, DALI-2, 200-700 mA", cost_pence: 987 }
+  DRV-PC: { name: "Driver, mains phase-cut dimming, 200-350 mA", cost_pence: 624 }
+  DRV-CB: { name: "Driver, Casambi wireless, 300-700 mA", cost_pence: 1874 }
+  RNG-D75-FIX: { name: "Fixed trim ring, 75 mm", cost_pence: 148 }
+  RNG-D75-TLT: { name: "Tilting trim ring, 75 mm", cost_pence: 363 }
+  RNG-D95-FIX: { name: "Fixed trim ring, 95 mm", cost_pence: 176 }
+  RNG-D95-TLT: { name: "Tilting trim ring, 95 mm", cost_pence: 391 }
+  RNG-D150-FIX: { name: "Fixed trim ring, 150 mm", cost_pence: 254 }
+  RNG-D150-TLT: { name: "Tilting trim ring, 150 mm", cost_pence: 469 }
+  COAT-WHT: { name: "Powder coat, white RAL 9016", cost_pence: 85 }
+  COAT-BLK: { name: "Powder coat, black RAL 9005", cost_pence: 85 }
+  COAT-BRS: { name: "Brushed brass plating", cost_pence: 540 }
+  COAT-RAL: { name: "Powder coat, special colour", cost_pence: 265 }
+  GSK-44: { name: "Splash gasket, IP44", cost_pence: 58 }
+  GSK-65: { name: "Sealing gasket set, IP65", cost_pence: 142 }
+  GLS-65: { name: "Toughened front glass, IP65", cost_pence: 210 }
+  EMG-3H: { name: "Emergency conversion pack with battery, 3 hour", cost_pence: 2640 }
+  EMG-LED: { name: "Emergency test switch and status indicator", cost_pence: 118 }
+  CLP-STD: { name: "Spring clip", cost_pence: 22 }
+  SCR-M3: { name: "Screw, M3 x 8", cost_pence: 2 }
+  CON-3P: { name: "Push-fit terminal block, 3 pole", cost_pence: 74 }
+  CON-5P: { name: "Push-fit terminal block, 5 pole", cost_pence: 98 }
+  LBL-01: { name: "Rating label", cost_pence: 9 }
+  BOX-01: { name: "Carton and installation leaflet", cost_pence: 88 }

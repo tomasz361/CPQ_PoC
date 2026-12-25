@@ -1,0 +1,17 @@
+{% import '_format.html.twig' as f %}<!doctype html><html><head><meta charset="utf-8"><title>Quotation {{ number }}</title>{{ include('pdf/style.html.twig') }}</head><body>
+<div class="foot">Sample quotation from a demonstration system. Products and prices are invented. This is not an offer for sale.</div>
+<table class="plain"><tr><td><h1>Quotation</h1></td><td class="n"><strong>Your company name</strong><br><span class="small">Logo, address and VAT number go here</span></td></tr></table>
+<table class="plain" style="margin-top:9mm"><tr>
+<td style="width:55%"><span class="small">Prepared for</span><br><strong>{{ customer }}</strong>{% if project %}<br>{{ project }}{% endif %}</td>
+<td><table class="plain"><tr><td class="small">Quote number</td><td class="n">{{ number }}</td></tr><tr><td class="small">Date</td><td class="n">{{ created_at|date('j F Y') }}</td></tr><tr><td class="small">Valid until</td><td class="n">{{ valid_until|date('j F Y') }}</td></tr></table></td></tr></table>
+<h2>{{ family }}</h2><p class="small" style="margin:0 0 2mm">Product code {{ product_code }}</p>
+<table>{% for pair in specification|batch(2) %}<tr>{% for l in pair %}<td class="small" style="width:23%">{{ l.label }}</td><td style="width:27%">{{ l.value }}</td>{% endfor %}</tr>{% endfor %}</table>
+<h2>Price</h2>
+<table><tr><th>Description</th><th class="n">Quantity</th><th class="n">Price each</th><th class="n">Total ({{ price.currency }})</th></tr>
+<tr><td>{{ family }}, configured as above</td><td class="n">{{ quantity|number_format }}</td><td class="n">{{ f.money(price.unit_price) }}</td><td class="n">{{ f.money(price.net) }}</td></tr></table>
+<table style="width:52%;margin-left:48%;margin-top:3mm">
+<tr><td>Total excluding VAT</td><td class="n">{{ f.money(price.net) }}</td></tr><tr><td>VAT at {{ f.pc(price.vat_bp) }}</td><td class="n">{{ f.money(price.vat) }}</td></tr>
+<tr class="total"><td>Total including VAT</td><td class="n">{{ f.money(price.gross) }}</td></tr></table>
+{% if price.quantity_break_bp or price.discount_bp %}<p class="small">List price {{ f.money(price.list_price) }} each.{% if price.quantity_break_bp %} Includes {{ f.pc(price.quantity_break_bp) }} quantity saving.{% endif %}{% if price.discount_bp %} Includes {{ f.pc(price.discount_bp) }} discount.{% endif %}</p>{% endif %}
+<p class="small" style="margin-top:9mm">All prices are in pounds sterling. Your delivery, payment and warranty terms go here.</p>
+</body></html>

@@ -1,0 +1,8 @@
+services:
+  _defaults: { autowire: true, autoconfigure: true }
+  App\: { resource: ../src/, exclude: [../src/Kernel.php, ../src/Cpq/Catalogue.php, ../src/Cpq/Configuration.php] }
+  App\Ai\ClaudeInterpreter: { autowire: false, abstract: true }
+
+  Doctrine\DBAL\Connection:
+    factory: [Doctrine\DBAL\DriverManager, getConnection]
+    arguments: [{ driver: pdo_sqlite, path: '%kernel.project_dir%/var/%env(DATABASE_FILE)%' }]

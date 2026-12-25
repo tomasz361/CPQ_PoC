@@ -1,0 +1,21 @@
+# Sample requests and the choices each one clearly states. Used by the tests and by app:ai-accuracy.
+- request: "40 downlights, 95mm cut-out, about 1200lm, warm white, DALI, IP65, black"
+  expect: { quantity: 40, size: D95, flux: F12, cct: K30, control: DA, ip: IP65, finish: BLK }
+- request: "Need 120 fittings at 2,000 lumens, 4000K, 60 degree beam, 150 mm cut-out with 3 hour emergency"
+  expect: { quantity: 120, flux: F20, cct: K40, optic: B60, size: D150, emergency: E3H }
+- request: "Hotel bedrooms: 2700K, CRI 90, 24° beam, brushed brass, tilting, 75mm"
+  expect: { cct: K27, cri: R90, optic: B24, finish: BRS, trim: TLT, size: D75 }
+- request: "30 off, RAL 7016, 1200 lm, Casambi, fixed"
+  expect: { quantity: 30, finish: RAL, ral_code: "RAL 7016", flux: F12, control: CB, trim: FIX }
+- request: "white fittings in warm white, on/off, no emergency"
+  expect: { finish: WHT, cct: K30, control: FX, emergency: NOE }
+- request: "Quantity: 15, phase-cut dimming, 800 lumens, IP44, 36 deg"
+  expect: { quantity: 15, control: PC, flux: F08, ip: IP44, optic: B36 }
+- request: "about 1000lm please, cool white"
+  expect: { flux: F12, cct: K40 }
+- request: "Something nice for a reception area"
+  expect: {}
+- request: "Black, adjustable, 15 degree, CRI80, 3000K, DALI-2, IP20"
+  expect: { finish: BLK, trim: TLT, optic: B15, cri: R80, cct: K30, control: DA, ip: IP20 }
+- request: "250 downlights, 2800lm, neutral white, 150mm, non-dimmable, not black"
+  expect: { quantity: 250, flux: F28, cct: K40, size: D150, control: FX }

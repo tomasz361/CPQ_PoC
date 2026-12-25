@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Downlight quotes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 2h6v4l4 9H1l4-9z' fill='%230f5257'/></svg>">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+{% if app.user %}
+<header class="top">
+  <a class="brand" href="{{ path('configure') }}">Downlight quotes</a>
+  <nav>
+    <a href="{{ path('configure') }}"{% if app.current_route == 'configure' %} aria-current="page"{% endif %}>New quote</a>
+    <a href="{{ path('quotes') }}"{% if app.current_route in ['quotes', 'quote'] %} aria-current="page"{% endif %}>Saved quotes</a>
+    <a href="{{ path('logout') }}">Sign out</a>
+  </nav>
+</header>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+<footer>Demonstration with invented products, part numbers and prices.</footer>
+</body>
+</html>

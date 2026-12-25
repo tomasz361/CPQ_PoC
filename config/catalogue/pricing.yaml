@@ -1,0 +1,16 @@
+# Pricing policy (sample figures). Money is in pence. Percentages are in basis points: 4500 = 45%.
+currency: GBP
+vat_bp: 2000
+target_margin_bp: 4500     # list price = cost / (1 - target margin), rounded up to round_to_pence
+minimum_margin_bp: 3000    # below this the salesperson sees a warning
+max_discount_bp: 3000
+round_to_pence: 5
+quote_valid_days: 30
+labour:
+  rate_pence_per_hour: 2400
+  base_minutes: 14
+  extra_minutes: { trim.TLT: 2, ip.IP65: 3, emergency.E3H: 6 }
+quantity_breaks:           # from this quantity, this much off the list price
+  1: 0
+  25: 300
+  100: 600

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}{% import '_format.html.twig' as f %}
+{% block title %}{{ quote.number }}{% endblock %}
+{% block body %}
+{% set s = quote.snapshot %}{% set p = s.price %}
+<div class="title"><div><h1>{{ quote.number }}</h1><p>{{ quote.customer }}{% if quote.project %}, {{ quote.project }}{% endif %}</p></div>
+<div class="row">
+  <a class="button primary" href="{{ path('pdf', {id: quote.id, kind: 'quotation'}) }}" target="_blank">Quotation PDF</a>
+  <a class="button" href="{{ path('pdf', {id: quote.id, kind: 'bom'}) }}" target="_blank">Factory BOM PDF</a>
+  <a class="button" href="{{ path('bom_csv', {id: quote.id}) }}">BOM as CSV</a>
+  <a class="button" href="{{ path('configure', {from: quote.id}) }}">Copy to new quote</a>
+</div></div>
+<div class="columns">
+  <section class="card"><h2>{{ s.family }}</h2><p class="code">{{ s.product_code }}</p>
+    <dl>{% for l in s.specification %}<div><dt>{{ l.label }}</dt><dd>{{ l.value }}</dd></div>{% endfor %}</dl></section>
+  <section class="card"><h2>Price</h2>
+    <dl>
+      <div><dt>List price each</dt><dd>{{ f.money(p.list_price) }}</dd></div>
+      <div><dt>Quantity saving</dt><dd>{{ f.pc(p.quantity_break_bp) }}</dd></div>
+      <div><dt>Discount</dt><dd>{{ f.pc(p.discount_bp) }}</dd></div>
+      <div><dt>Price each</dt><dd>{{ f.money(p.unit_price) }}</dd></div>
+      <div><dt>Quantity</dt><dd>{{ s.configuration.quantity|number_format }}</dd></div>
+      <div class="sum"><dt>Total ex VAT</dt><dd>{{ f.money(p.net) }}</dd></div>
+      <div><dt>VAT {{ f.pc(p.vat_bp) }}</dt><dd>{{ f.money(p.vat) }}</dd></div>
+      <div class="sum"><dt>Total inc VAT</dt><dd>{{ f.money(p.gross) }}</dd></div>
+    </dl>
+    <h3>Internal only</h3>
+    <dl>
+      <div><dt>Parts each</dt><dd>{{ f.money(p.parts_cost) }}</dd></div>
+      <div><dt>Labour each, {{ p.labour_minutes }} min</dt><dd>{{ f.money(p.labour_cost) }}</dd></div>
+      <div><dt>Gross margin</dt><dd>{{ f.money(p.margin) }} ({{ (p.margin_bp / 100)|number_format(1) }}%)</dd></div>
+    </dl>
+    {% if p.below_minimum %}<p class="alert">Margin is below the {{ f.pc(p.minimum_margin_bp) }} minimum.</p>{% endif %}
+  </section>
+</div>
+<section class="card"><h2>Bill of materials</h2><div class="scroll"><table><thead><tr><th>Part number</th><th>Description</th><th class="n">Per fitting</th><th class="n">Total</th><th class="n">Unit cost</th></tr></thead><tbody>
+{% for l in s.bom %}<tr><td class="code">{{ l.part }}</td><td>{{ l.name }}</td><td class="n">{{ l.per_unit }}</td><td class="n">{{ l.total|number_format }}</td><td class="n">{{ f.money(l.unit_cost) }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<p class="quiet">Saved by {{ quote.created_by }} on {{ quote.created_at|date('j M Y, H:i') }} from catalogue version {{ s.catalogue_version }}. Saved quotes can't be changed. To revise one, copy it to a new quote.</p>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+{% block title %}New quote{% endblock %}
+{% block body %}
+<h1>New quote</h1>
+<div class="workspace" id="app" data-csrf="{{ csrf_token('api') }}" data-start="{{ start|json_encode }}">
+  <div class="choices">
+    <form class="card ask" id="ask">
+      <label for="request"><strong>Describe what you need</strong></label>
+      <textarea id="request" rows="3" maxlength="2000" placeholder="40 downlights, 95mm cut-out, about 1200lm, warm white, DALI, IP65, black"></textarea>
+      <div class="row"><button>Suggest options</button>
+      <span class="quiet">Read by: {{ interpreter }}. Leave out customer names. Costs and margins are never sent.</span></div>
+      <div id="suggestions" aria-live="polite"></div>
+    </form>
+    <form id="config" class="card">
+    {% for title, keys in {'Light': ['flux', 'cct', 'cri', 'optic'], 'Fitting': ['size', 'trim', 'finish', 'ip'], 'Electrical': ['control', 'emergency']} %}
+      <h2>{{ title }}</h2>
+      {% for key in keys %}
+      <fieldset data-group="{{ key }}">
+        <legend>{{ groups[key].label }}</legend>
+        <div class="options">
+        {% for code, o in groups[key].options %}
+          <label class="option"><input type="radio" name="{{ key }}" value="{{ code }}"
+            {%- for a in ['cutout_mm', 'degrees', 'swatch', 'lumens'] %}{% if o[a] is defined %} data-{{ a|replace({'_': '-'}) }}="{{ o[a] }}"{% endif %}{% endfor %}>
+            <span>{% if o.swatch ?? '' %}<i style="background:{{ o.swatch }}"></i>{% endif %}{{ o.label }}</span></label>
+        {% endfor %}
+        </div>
+        {% if key == 'finish' %}<label class="ral" hidden>RAL number <input name="ral_code" placeholder="RAL 7016" maxlength="12" size="10"></label>{% endif %}
+        <p class="why" hidden></p>
+      </fieldset>
+      {% endfor %}
+    {% endfor %}
+    </form>
+    <section class="card bom" id="bom" hidden>
+    <h2>Bill of materials</h2>
+    <div class="scroll"><table><thead><tr><th>Part number</th><th>Description</th><th class="n">Per fitting</th><th class="n">Total</th><th class="n">Unit cost</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  </div>
+  <aside class="card result">
+    <svg id="beam" viewBox="0 0 320 170" role="img" aria-label="Beam spread for the chosen cut-out and beam angle">
+      <defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--light)" stop-opacity=".95"/><stop offset="1" stop-color="var(--light)" stop-opacity="0"/></linearGradient></defs>
+      <rect width="320" height="170" fill="#1c2a2e"/><path id="cone" fill="url(#glow)"/>
+      <rect width="320" height="22" fill="#cfd6d4"/><rect id="ring" y="20" height="6" rx="2"/>
+    </svg>
+    <p id="status" class="status" aria-live="polite"></p>
+    <ul id="problems" class="problems"></ul>
+    <form id="save">
+      <div class="pair"><label>Quantity <input name="quantity" type="number" min="1" max="100000" step="1" value="1" required></label>
+      <label>Discount % <input name="discount" type="number" min="0" max="{{ max_discount }}" step="0.5" value="0" required></label></div>
+      <div id="money" hidden>
+        <dl class="price" id="price"></dl>
+        <p class="alert" id="margin-warning" hidden></p>
+      </div>
+      <label>Customer <input name="customer" maxlength="120" autocomplete="off" required></label>
+      <label>Project <span class="quiet">(optional)</span> <input name="project" maxlength="120" autocomplete="off"></label>
+      <button class="primary" disabled>Save quote</button>
+      <p class="alert" id="save-error" role="alert" hidden></p>
+    </form>
+  </aside>
+</div>
+<script src="/app.js" defer></script>
+{% endblock %}

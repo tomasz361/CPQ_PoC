@@ -3,7 +3,7 @@
 {% block body %}
 <form class="login card" method="post">
   <h1>Downlight quotes</h1>
-  {% if error %}<p class="alert" role="alert">That username and password don't match.</p>{% endif %}
+  {% if error %}<p class="alert" role="alert">{{ throttled ? 'Too many attempts. Wait a minute, then try again.' : "That username and password don't match." }}</p>{% endif %}
   <label>Username <input name="_username" value="{{ last }}" autocomplete="username" required autofocus></label>
   <label>Password <input name="_password" type="password" autocomplete="current-password" required></label>
   <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">

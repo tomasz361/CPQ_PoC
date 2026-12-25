@@ -46,6 +46,16 @@ final class WebTest extends WebTestCase
         self::assertSelectorTextContains('[role=alert]', "don't match");
     }
 
+    public function testRepeatedWrongPasswordsAreBlocked(): void
+    {
+        $this->web->setServerParameter('REMOTE_ADDR', long2ip(random_int(0x0A000001, 0x0AFFFFFE))); // attempts are counted per address
+        for ($i = 0; $i < 5; ++$i) {
+            $this->signIn('wrong');
+        }
+        $this->signIn();
+        self::assertSelectorTextContains('[role=alert]', 'Too many attempts');
+    }
+
     public function testQuoteFromStartToFinish(): void
     {
         $this->signIn();

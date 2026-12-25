@@ -17,6 +17,7 @@ security:
     main:
       lazy: true
       form_login: { login_path: login, check_path: login, enable_csrf: true, default_target_path: configure }
+      login_throttling: { max_attempts: 5, interval: '1 minute' }
       logout: { path: logout, target: login }
   access_control:
     - { path: ^/login$, roles: PUBLIC_ACCESS }

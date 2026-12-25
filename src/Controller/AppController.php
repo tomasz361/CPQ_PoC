@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class AppController extends AbstractController
@@ -26,7 +27,9 @@ final class AppController extends AbstractController
     #[Route('/login', name: 'login')]
     public function login(AuthenticationUtils $auth): Response
     {
-        return $this->render('login.html.twig', ['error' => (bool) $auth->getLastAuthenticationError(), 'last' => $auth->getLastUsername()]);
+        $error = $auth->getLastAuthenticationError();
+
+        return $this->render('login.html.twig', ['error' => (bool) $error, 'throttled' => $error instanceof TooManyLoginAttemptsAuthenticationException, 'last' => $auth->getLastUsername()]);
     }
 
     #[Route('/logout', name: 'logout')]

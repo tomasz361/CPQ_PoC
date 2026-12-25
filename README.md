@@ -30,8 +30,18 @@ With no key, the request box uses keyword matching and says so on screen. To use
 
 `php vendor/bin/phpunit`. One test checks all 55,296 option combinations against rules written out separately.
 
+## Put it online
+
+`render.yaml` describes a free web service on [Render](https://render.com). In the Render dashboard choose **New > Blueprint**, select this repository and apply. Render generates the password for `sales`: read `SALES_PASSWORD` on the service's **Environment** page. The online copy refuses to start with the demo password above.
+
+- The free plan sleeps after 15 minutes without visitors and takes about a minute to wake. **Saved quotes are lost each time it sleeps, restarts or is redeployed.** Keeping them needs a paid plan with a disk mounted at `/app/var`.
+- To use Claude online, add `ANTHROPIC_API_KEY` on the same page. Calls are paid.
+- For another host, build the `Dockerfile` and set `APP_SECRET`, `SALES_PASSWORD` and, behind an HTTPS proxy, `SYMFONY_TRUSTED_PROXIES=private_ranges`.
+
+GitHub runs the tests on every push, then builds the container and checks it with `docker/smoke-test.sh`.
+
 ## Not included
 
 - **Pimcore.** Product data comes from YAML files through `src/Cpq/CatalogueSource.php`. A Pimcore reader would replace `YamlCatalogueSource`.
 - **MySQL or MariaDB.** The demo uses SQLite. The quote table's triggers need a MySQL version.
-- HTTPS, backups, login throttling and deployment. The demo runs on one computer only.
+- Backups, and separate accounts for each salesperson.

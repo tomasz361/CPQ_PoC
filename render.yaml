@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: downlight-cpq-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /login
+    autoDeployTrigger: checksPass
+    envVars:
+      - { key: APP_SECRET, generateValue: true }
+      - { key: SALES_PASSWORD, generateValue: true }
+      - { key: SYMFONY_TRUSTED_PROXIES, value: private_ranges }

@@ -7,7 +7,11 @@ image=$1
 db=${2:-}
 base=http://127.0.0.1:18080
 jar=$(mktemp)
-fail() { echo "FAIL: $1"; for c in cpq-a cpq-b; do docker logs $c 2>&1 | tail -30; done; exit 1; }
+fail() { # one line, in the form GitHub shows on the run's summary page
+  logs=$(for c in cpq-a cpq-b; do echo "--- $c"; docker logs $c 2>&1 | tail -12 | cut -c1-400; done)
+  printf '::error::%s\n' "$(printf '%s\n%s' "$1" "$logs" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+  exit 1
+}
 clean() { docker rm -f cpq-a cpq-b >/dev/null 2>&1 || true; }
 trap 'clean; rm -f "$jar"' EXIT
 wait_for() {

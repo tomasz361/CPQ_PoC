@@ -21,7 +21,7 @@ if [ -n "${VERCEL:-}" ]; then
   export SYMFONY_TRUSTED_PROXIES="${SYMFONY_TRUSTED_PROXIES:-REMOTE_ADDR}" # only Vercel's proxy can reach the container
 fi
 
-SALES_PASSWORD_HASH=$(php -r 'echo password_hash(getenv("SALES_PASSWORD"), PASSWORD_BCRYPT);')
+SALES_PASSWORD_HASH=$(php docker/hash-password.php)
 export SALES_PASSWORD_HASH PORT
 unset SALES_PASSWORD
 php bin/console app:setup || stop "The database could not be prepared. The log has the reason."

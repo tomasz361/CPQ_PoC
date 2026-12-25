@@ -14,7 +14,7 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with: { php-version: '8.4', extensions: 'pdo_sqlite, pdo_pgsql', coverage: none }
       - run: composer validate --strict --no-check-publish
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 10
     services: *postgres
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker build -t cpq .
       - run: sh docker/smoke-test.sh cpq
       - run: sh docker/smoke-test.sh cpq postgresql://postgres:ci-only@host.docker.internal:5432/postgres

@@ -2,7 +2,7 @@ framework:
   secret: '%env(APP_SECRET)%'
   http_method_override: false
   csrf_protection: true
-  session: { cookie_secure: auto, cookie_samesite: lax }
+  session: { handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler, cookie_secure: auto, cookie_samesite: lax }
   php_errors: { log: true }
 
 twig:

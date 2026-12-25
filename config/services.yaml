@@ -4,5 +4,12 @@ services:
   App\Ai\ClaudeInterpreter: { autowire: false, abstract: true }
 
   Doctrine\DBAL\Connection:
-    factory: [Doctrine\DBAL\DriverManager, getConnection]
-    arguments: [{ driver: pdo_sqlite, path: '%kernel.project_dir%/var/%env(DATABASE_FILE)%' }]
+    factory: [App\Quote\Database, connect]
+    arguments: ['%env(DATABASE_URL)%', '%kernel.project_dir%/var/%env(DATABASE_FILE)%']
+
+  # Sessions sit in the database too, so every copy of the app sees the same sign-ins.
+  app.pdo:
+    class: PDO
+    factory: ['@Doctrine\DBAL\Connection', getNativeConnection]
+  Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler:
+    arguments: ['@app.pdo', { lock_mode: 0 }] # no lock: it would hold a transaction open around quote saves

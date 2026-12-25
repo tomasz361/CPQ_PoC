@@ -32,16 +32,26 @@ With no key, the request box uses keyword matching and says so on screen. To use
 
 ## Put it online
 
-`render.yaml` describes a free web service on [Render](https://render.com). In the Render dashboard choose **New > Blueprint**, select this repository and apply. Render generates the password for `sales`: read `SALES_PASSWORD` on the service's **Environment** page. The online copy refuses to start with the demo password above.
+The online copy refuses to start with the demo password above, and needs these settings:
 
-- The free plan sleeps after 15 minutes without visitors and takes about a minute to wake. **Saved quotes are lost each time it sleeps, restarts or is redeployed.** Keeping them needs a paid plan with a disk mounted at `/app/var`.
-- To use Claude online, add `ANTHROPIC_API_KEY` on the same page. Calls are paid.
-- For another host, build the `Dockerfile` and set `APP_SECRET`, `SALES_PASSWORD` and, behind an HTTPS proxy, `SYMFONY_TRUSTED_PROXIES=private_ranges`.
+| Setting | Value |
+|---|---|
+| `APP_SECRET` | A long random value |
+| `SALES_PASSWORD` | The password for `sales`, at least 12 characters |
+| `DATABASE_URL` | A `postgresql://` address. Required on Vercel. Elsewhere, leave it out to use SQLite |
+
+**Vercel** builds the `Dockerfile` (its container support is in beta). Import the repository, add the first two settings, connect a Postgres database such as Neon from the **Storage** tab, then redeploy. If something is missing, the site says what.
+
+**Render:** `render.yaml` describes a free web service. Choose **New > Blueprint** and Render generates the secret and password. Without `DATABASE_URL`, saved quotes are lost each time the free service sleeps, restarts or is redeployed.
+
+**Elsewhere:** build the `Dockerfile`. Behind an HTTPS proxy, also set `SYMFONY_TRUSTED_PROXIES=private_ranges`.
+
+To use Claude online, add `ANTHROPIC_API_KEY`. Calls are paid.
 
 GitHub runs the tests on every push, then builds the container and checks it with `docker/smoke-test.sh`.
 
 ## Not included
 
 - **Pimcore.** Product data comes from YAML files through `src/Cpq/CatalogueSource.php`. A Pimcore reader would replace `YamlCatalogueSource`.
-- **MySQL or MariaDB.** The demo uses SQLite. The quote table's triggers need a MySQL version.
+- **MySQL or MariaDB.** The demo uses SQLite or Postgres. The quote table's triggers need a MySQL version.
 - Backups, and separate accounts for each salesperson.

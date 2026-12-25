@@ -40,12 +40,11 @@ final readonly class QuoteStore
             'configuration' => $config->toArray(), 'specification' => $spec, 'bom' => $result['bom'], 'price' => $result['price'],
             'valid_until' => $now->modify("+{$c->pricing['quote_valid_days']} days")->format('Y-m-d'),
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
-        $this->db->insert('cpq_quote', [
-            'customer' => $customer, 'project' => $project, 'created_by' => $user, 'created_at' => $now->format('Y-m-d H:i:s'),
-            'snapshot' => $snapshot, 'sha256' => hash('sha256', $snapshot),
-        ]);
 
-        return (int) $this->db->lastInsertId();
+        return (int) $this->db->fetchOne(
+            'INSERT INTO cpq_quote (customer, project, created_by, created_at, snapshot, sha256) VALUES (?, ?, ?, ?, ?, ?) RETURNING id',
+            [$customer, $project, $user, $now->format('Y-m-d H:i:s'), $snapshot, hash('sha256', $snapshot)],
+        );
     }
 
     public function find(int $id): ?array

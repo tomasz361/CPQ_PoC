@@ -3,7 +3,7 @@
   <php>
     <server name="KERNEL_CLASS" value="App\Kernel" force="true"/>
     <env name="APP_ENV" value="test" force="true"/><env name="APP_DEBUG" value="0" force="true"/><env name="APP_SECRET" value="test" force="true"/>
-    <env name="DATABASE_FILE" value="test.sqlite" force="true"/><env name="AI_PROVIDER" value="offline" force="true"/>
+    <env name="DATABASE_FILE" value="test.sqlite" force="true"/><env name="DATABASE_URL" value="" force="true"/><env name="AI_PROVIDER" value="offline" force="true"/>
     <env name="ANTHROPIC_API_KEY" value="" force="true"/><env name="ANTHROPIC_MODEL" value="claude-opus-5-6" force="true"/>
     <env name="SALES_PASSWORD_HASH" value="$2y$04$GxYxiGDF6op51VWh4Z8tBuQkZx51.SIdhcZbsG7XaEZ.4GE64SsS2" force="true"/>
   </php>

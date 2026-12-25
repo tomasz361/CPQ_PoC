@@ -3,8 +3,8 @@
 namespace App\Tests;
 
 use App\Cpq\{Catalogue, InvalidInput};
-use App\Quote\{PdfRenderer, QuoteStore, Schema};
-use Doctrine\DBAL\{Connection, DriverManager};
+use App\Quote\{Database, PdfRenderer, QuoteStore, Schema};
+use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
@@ -14,7 +14,9 @@ final class QuoteTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        // CI also runs this class against Postgres, on an empty database made for it.
+        $this->db = Database::connect((string) getenv('TEST_POSTGRES_URL'), ':memory:');
+        getenv('TEST_POSTGRES_URL') && $this->db->executeStatement('DROP TABLE IF EXISTS cpq_quote, sessions');
         Schema::create($this->db);
     }
 

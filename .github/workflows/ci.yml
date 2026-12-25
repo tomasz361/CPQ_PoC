@@ -7,17 +7,28 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services: &postgres
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_PASSWORD: ci-only }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.4', extensions: pdo_sqlite, coverage: none }
+        with: { php-version: '8.4', extensions: 'pdo_sqlite, pdo_pgsql', coverage: none }
       - run: composer validate --strict --no-check-publish
       - run: composer install --no-interaction --no-progress
       - run: php vendor/bin/phpunit
+      - name: Quote tests on Postgres
+        run: php vendor/bin/phpunit tests/QuoteTest.php
+        env: { TEST_POSTGRES_URL: 'postgresql://postgres:ci-only@127.0.0.1:5432/postgres' }
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services: *postgres
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t cpq .
       - run: sh docker/smoke-test.sh cpq
+      - run: sh docker/smoke-test.sh cpq postgresql://postgres:ci-only@host.docker.internal:5432/postgres
